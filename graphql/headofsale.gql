@@ -1,0 +1,106 @@
+query HeadOfSale {
+	headOfSale {
+		...HeadOfSaleFragment
+	}
+}
+
+fragment HeadOfSaleFragment on HeadOfSaleRecord {
+	id
+	title
+	slug
+	image {
+		...ImageFragment
+	}
+	sections {
+		__typename
+		... on AboutTwoColumnBlockRecord {
+			id
+			media {
+				...MediaFragment
+			}
+			text {
+				blocks {
+					__typename
+					... on ContactFormBlockRecord {
+						id
+						message
+					}
+					... on TwoColumnBlockRecord {
+						id
+						text
+					}
+				}
+				links
+				value
+			}
+		}
+		... on AboutThreeColumnBlockRecord {
+			id
+			c1Media {
+				...MediaFragment
+			}
+			c1Text {
+				links
+				value
+				blocks
+			}
+			c2Media {
+				...MediaFragment
+			}
+			c2Text {
+				links
+				value
+				blocks
+			}
+			c3Media {
+				...MediaFragment
+			}
+			c3Text {
+				links
+				value
+				blocks
+			}
+		}
+		... on AboutTextBlockRecord {
+			id
+			text {
+				links
+				value
+			}
+			layout
+		}
+		... on FullscreenBlockRecord {
+			id
+			media {
+				...MediaFragment
+			}
+		}
+		... on AboutFeedbackFormBlockRecord {
+			id
+		}
+		... on ResearchBlockRecord {
+			id
+			number
+			claim
+			eyebrow
+			heading
+			question
+			compare
+			group
+			note
+			answers {
+				id
+				label
+				value
+				valueSecond
+			}
+		}
+	}
+	content {
+		blocks
+		links
+		value
+	}
+	metaTitle
+	metaDescription
+}

@@ -1066,6 +1066,58 @@ type GlobalSeoField = {
   twitterAccount?: Maybe<Scalars['String']['output']>;
 };
 
+type HeadOfSaleModelContentField = {
+  __typename?: 'HeadOfSaleModelContentField';
+  blocks: Array<Scalars['String']['output']>;
+  inlineBlocks: Array<Scalars['String']['output']>;
+  links: Array<Scalars['String']['output']>;
+  value: Scalars['JsonField']['output'];
+};
+
+type HeadOfSaleModelIntroField = {
+  __typename?: 'HeadOfSaleModelIntroField';
+  blocks: Array<Scalars['String']['output']>;
+  inlineBlocks: Array<Scalars['String']['output']>;
+  links: Array<Scalars['String']['output']>;
+  value: Scalars['JsonField']['output'];
+};
+
+type HeadOfSaleModelSectionsField = AboutFeedbackFormBlockRecord | AboutTextBlockRecord | AboutThreeColumnBlockRecord | AboutTwoColumnBlockRecord | FullscreenBlockRecord | ResearchBlockRecord;
+
+/** Record of type Head of Sales (head_of_sale) */
+type HeadOfSaleRecord = RecordInterface & {
+  __typename?: 'HeadOfSaleRecord';
+  _createdAt: Scalars['DateTime']['output'];
+  /** Editing URL */
+  _editingUrl?: Maybe<Scalars['String']['output']>;
+  _firstPublishedAt: Scalars['DateTime']['output'];
+  _isValid: Scalars['BooleanType']['output'];
+  _modelApiKey: Scalars['String']['output'];
+  _publicationScheduledAt?: Maybe<Scalars['DateTime']['output']>;
+  _publishedAt: Scalars['DateTime']['output'];
+  /** Generates SEO and Social card meta tags to be used in your frontend */
+  _seoMetaTags: Array<Tag>;
+  _status: ItemStatus;
+  _unpublishingScheduledAt?: Maybe<Scalars['DateTime']['output']>;
+  _updatedAt: Scalars['DateTime']['output'];
+  content?: Maybe<HeadOfSaleModelContentField>;
+  headline?: Maybe<Scalars['String']['output']>;
+  id: Scalars['ItemId']['output'];
+  image?: Maybe<ImageFileField>;
+  intro?: Maybe<HeadOfSaleModelIntroField>;
+  metaDescription?: Maybe<Scalars['String']['output']>;
+  metaTitle?: Maybe<Scalars['String']['output']>;
+  sections: Array<HeadOfSaleModelSectionsField>;
+  slug: Scalars['String']['output'];
+  title: Scalars['String']['output'];
+};
+
+
+/** Record of type Head of Sales (head_of_sale) */
+type HeadOfSaleRecord_seoMetaTagsArgs = {
+  locale?: InputMaybe<SiteLocale>;
+};
+
 type ImageFileField = FileFieldInterface & {
   __typename?: 'ImageFileField';
   _createdAt: Scalars['DateTime']['output'];
@@ -4096,6 +4148,8 @@ type Query = {
   feedback?: Maybe<FeedbackRecord>;
   /** Returns the single instance record */
   general?: Maybe<GeneralRecord>;
+  /** Returns the single instance record */
+  headOfSale?: Maybe<HeadOfSaleRecord>;
   /** Returns a specific record */
   legal?: Maybe<LegalRecord>;
   /** Returns a specific record */
@@ -4501,6 +4555,13 @@ type QueryfeedbackArgs = {
 
 /** The query root for this schema */
 type QuerygeneralArgs = {
+  fallbackLocales?: InputMaybe<Array<SiteLocale>>;
+  locale?: InputMaybe<SiteLocale>;
+};
+
+
+/** The query root for this schema */
+type QueryheadOfSaleArgs = {
   fallbackLocales?: InputMaybe<Array<SiteLocale>>;
   locale?: InputMaybe<SiteLocale>;
 };
@@ -5449,6 +5510,12 @@ type UploadCreatedAtFilter = {
   neq?: InputMaybe<Scalars['DateTime']['input']>;
 };
 
+/** Specifies how to filter by default custom data */
+type UploadCustomDataFilter = {
+  /** Filter uploads with the default custom data present (neither null, nor an empty object) */
+  isPresent?: InputMaybe<Scalars['BooleanType']['input']>;
+};
+
 /** Specifies how to filter by filename */
 type UploadFilenameFilter = {
   /** Filter uploads based on a regular expression */
@@ -5467,6 +5534,7 @@ type UploadFilter = {
   basename?: InputMaybe<UploadBasenameFilter>;
   colors?: InputMaybe<UploadColorsFilter>;
   copyright?: InputMaybe<UploadCopyrightFilter>;
+  customData?: InputMaybe<UploadCustomDataFilter>;
   filename?: InputMaybe<UploadFilenameFilter>;
   format?: InputMaybe<UploadFormatFilter>;
   height?: InputMaybe<UploadHeightFilter>;
@@ -6072,6 +6140,33 @@ type GlobalQueryVariables = Exact<{ [key: string]: never; }>;
 
 
 type GlobalQuery = { __typename?: 'Query', site: { __typename?: 'Site', faviconMetaTags: Array<{ __typename?: 'Tag', attributes?: any | null, content?: string | null, tag: string }>, globalSeo?: { __typename?: 'GlobalSeoField', facebookPageUrl?: string | null, siteName?: string | null, titleSuffix?: string | null, twitterAccount?: string | null, fallbackSeo?: { __typename?: 'SeoField', description?: string | null, title?: string | null, twitterCard?: string | null, image?: { __typename?: 'FileField', format: string, id: any, mimeType: string, url: string, title?: string | null, responsiveImage?: { __typename?: 'ResponsiveImage', alt?: string | null, aspectRatio: any, base64?: string | null, bgColor?: string | null, height: any, sizes: string, src: string, srcSet: string, webpSrcSet: string, title?: string | null, width: any } | null } | null } | null } | null } };
+
+type HeadOfSaleQueryVariables = Exact<{ [key: string]: never; }>;
+
+
+type HeadOfSaleQuery = { __typename?: 'Query', headOfSale?: { __typename?: 'HeadOfSaleRecord', id: any, title: string, slug: string, metaTitle?: string | null, metaDescription?: string | null, image?: { __typename?: 'ImageFileField', format: string, id: any, mimeType: string, url: string, title?: string | null, responsiveImage: { __typename?: 'ResponsiveImage', alt?: string | null, aspectRatio: any, base64?: string | null, height: any, sizes: string, src: string, srcSet: string, webpSrcSet: string, title?: string | null, width: any } } | null, sections: Array<
+      | { __typename: 'AboutFeedbackFormBlockRecord', id: any }
+      | { __typename: 'AboutTextBlockRecord', id: any, layout?: string | null, text: { __typename?: 'AboutTextBlockModelTextField', links: Array<string>, value: any } }
+      | { __typename: 'AboutThreeColumnBlockRecord', id: any, c1Media: { __typename?: 'FileField', id: any, alt?: string | null, basename: string, format: string, mimeType: string, size: any, title?: string | null, url: string, width?: any | null, height?: any | null, responsiveImage?: { __typename?: 'ResponsiveImage', alt?: string | null, aspectRatio: any, base64?: string | null, height: any, sizes: string, src: string, srcSet: string, webpSrcSet: string, title?: string | null, width: any } | null, video?: { __typename?: 'UploadVideoField', thumbnailUrl: string, streamingUrl: string, mp4Url?: string | null, framerate?: number | null, duration?: number | null, mp4high?: string | null, mp4med?: string | null, mp4low?: string | null } | null }, c1Text: { __typename?: 'AboutThreeColumnBlockModelC1TextField', links: Array<string>, value: any, blocks: Array<string> }, c2Media: { __typename?: 'FileField', id: any, alt?: string | null, basename: string, format: string, mimeType: string, size: any, title?: string | null, url: string, width?: any | null, height?: any | null, responsiveImage?: { __typename?: 'ResponsiveImage', alt?: string | null, aspectRatio: any, base64?: string | null, height: any, sizes: string, src: string, srcSet: string, webpSrcSet: string, title?: string | null, width: any } | null, video?: { __typename?: 'UploadVideoField', thumbnailUrl: string, streamingUrl: string, mp4Url?: string | null, framerate?: number | null, duration?: number | null, mp4high?: string | null, mp4med?: string | null, mp4low?: string | null } | null }, c2Text: { __typename?: 'AboutThreeColumnBlockModelC2TextField', links: Array<string>, value: any, blocks: Array<string> }, c3Media: { __typename?: 'FileField', id: any, alt?: string | null, basename: string, format: string, mimeType: string, size: any, title?: string | null, url: string, width?: any | null, height?: any | null, responsiveImage?: { __typename?: 'ResponsiveImage', alt?: string | null, aspectRatio: any, base64?: string | null, height: any, sizes: string, src: string, srcSet: string, webpSrcSet: string, title?: string | null, width: any } | null, video?: { __typename?: 'UploadVideoField', thumbnailUrl: string, streamingUrl: string, mp4Url?: string | null, framerate?: number | null, duration?: number | null, mp4high?: string | null, mp4med?: string | null, mp4low?: string | null } | null }, c3Text: { __typename?: 'AboutThreeColumnBlockModelC3TextField', links: Array<string>, value: any, blocks: Array<string> } }
+      | { __typename: 'AboutTwoColumnBlockRecord', id: any, media: { __typename?: 'FileField', id: any, alt?: string | null, basename: string, format: string, mimeType: string, size: any, title?: string | null, url: string, width?: any | null, height?: any | null, responsiveImage?: { __typename?: 'ResponsiveImage', alt?: string | null, aspectRatio: any, base64?: string | null, height: any, sizes: string, src: string, srcSet: string, webpSrcSet: string, title?: string | null, width: any } | null, video?: { __typename?: 'UploadVideoField', thumbnailUrl: string, streamingUrl: string, mp4Url?: string | null, framerate?: number | null, duration?: number | null, mp4high?: string | null, mp4med?: string | null, mp4low?: string | null } | null }, text: { __typename?: 'AboutTwoColumnBlockModelTextField', links: Array<string>, value: any, blocks: Array<
+            | { __typename: 'ContactFormBlockRecord', id: any, message?: string | null }
+            | { __typename: 'TwoColumnBlockRecord', id: any, text?: string | null }
+          > } }
+      | { __typename: 'FullscreenBlockRecord', id: any, media: { __typename?: 'FileField', id: any, alt?: string | null, basename: string, format: string, mimeType: string, size: any, title?: string | null, url: string, width?: any | null, height?: any | null, responsiveImage?: { __typename?: 'ResponsiveImage', alt?: string | null, aspectRatio: any, base64?: string | null, height: any, sizes: string, src: string, srcSet: string, webpSrcSet: string, title?: string | null, width: any } | null, video?: { __typename?: 'UploadVideoField', thumbnailUrl: string, streamingUrl: string, mp4Url?: string | null, framerate?: number | null, duration?: number | null, mp4high?: string | null, mp4med?: string | null, mp4low?: string | null } | null } }
+      | { __typename: 'ResearchBlockRecord', id: any, number?: string | null, claim?: string | null, eyebrow?: string | null, heading?: string | null, question?: string | null, compare?: any | null, group?: string | null, note?: string | null, answers: Array<{ __typename?: 'ResearchAnswerBlockRecord', id: any, label?: string | null, value?: any | null, valueSecond?: any | null }> }
+    >, content?: { __typename?: 'HeadOfSaleModelContentField', blocks: Array<string>, links: Array<string>, value: any } | null } | null };
+
+type HeadOfSaleFragment = { __typename?: 'HeadOfSaleRecord', id: any, title: string, slug: string, metaTitle?: string | null, metaDescription?: string | null, image?: { __typename?: 'ImageFileField', format: string, id: any, mimeType: string, url: string, title?: string | null, responsiveImage: { __typename?: 'ResponsiveImage', alt?: string | null, aspectRatio: any, base64?: string | null, height: any, sizes: string, src: string, srcSet: string, webpSrcSet: string, title?: string | null, width: any } } | null, sections: Array<
+    | { __typename: 'AboutFeedbackFormBlockRecord', id: any }
+    | { __typename: 'AboutTextBlockRecord', id: any, layout?: string | null, text: { __typename?: 'AboutTextBlockModelTextField', links: Array<string>, value: any } }
+    | { __typename: 'AboutThreeColumnBlockRecord', id: any, c1Media: { __typename?: 'FileField', id: any, alt?: string | null, basename: string, format: string, mimeType: string, size: any, title?: string | null, url: string, width?: any | null, height?: any | null, responsiveImage?: { __typename?: 'ResponsiveImage', alt?: string | null, aspectRatio: any, base64?: string | null, height: any, sizes: string, src: string, srcSet: string, webpSrcSet: string, title?: string | null, width: any } | null, video?: { __typename?: 'UploadVideoField', thumbnailUrl: string, streamingUrl: string, mp4Url?: string | null, framerate?: number | null, duration?: number | null, mp4high?: string | null, mp4med?: string | null, mp4low?: string | null } | null }, c1Text: { __typename?: 'AboutThreeColumnBlockModelC1TextField', links: Array<string>, value: any, blocks: Array<string> }, c2Media: { __typename?: 'FileField', id: any, alt?: string | null, basename: string, format: string, mimeType: string, size: any, title?: string | null, url: string, width?: any | null, height?: any | null, responsiveImage?: { __typename?: 'ResponsiveImage', alt?: string | null, aspectRatio: any, base64?: string | null, height: any, sizes: string, src: string, srcSet: string, webpSrcSet: string, title?: string | null, width: any } | null, video?: { __typename?: 'UploadVideoField', thumbnailUrl: string, streamingUrl: string, mp4Url?: string | null, framerate?: number | null, duration?: number | null, mp4high?: string | null, mp4med?: string | null, mp4low?: string | null } | null }, c2Text: { __typename?: 'AboutThreeColumnBlockModelC2TextField', links: Array<string>, value: any, blocks: Array<string> }, c3Media: { __typename?: 'FileField', id: any, alt?: string | null, basename: string, format: string, mimeType: string, size: any, title?: string | null, url: string, width?: any | null, height?: any | null, responsiveImage?: { __typename?: 'ResponsiveImage', alt?: string | null, aspectRatio: any, base64?: string | null, height: any, sizes: string, src: string, srcSet: string, webpSrcSet: string, title?: string | null, width: any } | null, video?: { __typename?: 'UploadVideoField', thumbnailUrl: string, streamingUrl: string, mp4Url?: string | null, framerate?: number | null, duration?: number | null, mp4high?: string | null, mp4med?: string | null, mp4low?: string | null } | null }, c3Text: { __typename?: 'AboutThreeColumnBlockModelC3TextField', links: Array<string>, value: any, blocks: Array<string> } }
+    | { __typename: 'AboutTwoColumnBlockRecord', id: any, media: { __typename?: 'FileField', id: any, alt?: string | null, basename: string, format: string, mimeType: string, size: any, title?: string | null, url: string, width?: any | null, height?: any | null, responsiveImage?: { __typename?: 'ResponsiveImage', alt?: string | null, aspectRatio: any, base64?: string | null, height: any, sizes: string, src: string, srcSet: string, webpSrcSet: string, title?: string | null, width: any } | null, video?: { __typename?: 'UploadVideoField', thumbnailUrl: string, streamingUrl: string, mp4Url?: string | null, framerate?: number | null, duration?: number | null, mp4high?: string | null, mp4med?: string | null, mp4low?: string | null } | null }, text: { __typename?: 'AboutTwoColumnBlockModelTextField', links: Array<string>, value: any, blocks: Array<
+          | { __typename: 'ContactFormBlockRecord', id: any, message?: string | null }
+          | { __typename: 'TwoColumnBlockRecord', id: any, text?: string | null }
+        > } }
+    | { __typename: 'FullscreenBlockRecord', id: any, media: { __typename?: 'FileField', id: any, alt?: string | null, basename: string, format: string, mimeType: string, size: any, title?: string | null, url: string, width?: any | null, height?: any | null, responsiveImage?: { __typename?: 'ResponsiveImage', alt?: string | null, aspectRatio: any, base64?: string | null, height: any, sizes: string, src: string, srcSet: string, webpSrcSet: string, title?: string | null, width: any } | null, video?: { __typename?: 'UploadVideoField', thumbnailUrl: string, streamingUrl: string, mp4Url?: string | null, framerate?: number | null, duration?: number | null, mp4high?: string | null, mp4med?: string | null, mp4low?: string | null } | null } }
+    | { __typename: 'ResearchBlockRecord', id: any, number?: string | null, claim?: string | null, eyebrow?: string | null, heading?: string | null, question?: string | null, compare?: any | null, group?: string | null, note?: string | null, answers: Array<{ __typename?: 'ResearchAnswerBlockRecord', id: any, label?: string | null, value?: any | null, valueSecond?: any | null }> }
+  >, content?: { __typename?: 'HeadOfSaleModelContentField', blocks: Array<string>, links: Array<string>, value: any } | null };
 
 type AllLegalsQueryVariables = Exact<{
   first?: InputMaybe<Scalars['IntType']['input']>;
