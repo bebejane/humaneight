@@ -22,6 +22,7 @@ export default {
 		feedback: async () => ['/contact'],
 		legal: async ({ slug }) => [`/legal/${slug}`],
 		site: async () => ['/'],
+		headofsale: async () => ['/headofsales'],
 		upload: async ({ id }) => getUploadReferenceRoutes(id),
 	},
 	sitemap: async () => {

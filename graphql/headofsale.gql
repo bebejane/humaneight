@@ -7,7 +7,6 @@ query HeadOfSale {
 fragment HeadOfSaleFragment on HeadOfSaleRecord {
 	id
 	title
-	slug
 	image {
 		...ImageFragment
 	}
