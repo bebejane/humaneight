@@ -172,16 +172,6 @@ declare module '*/global.gql' {
 }
     
 
-declare module '*/headofsale.gql' {
-  import { DocumentNode } from 'graphql';
-  const defaultDocument: DocumentNode;
-  export const HeadOfSale: DocumentNode;
-export const HeadOfSaleFragment: DocumentNode;
-
-  export default defaultDocument;
-}
-    
-
 declare module '*/legal.gql' {
   import { DocumentNode } from 'graphql';
   const defaultDocument: DocumentNode;
@@ -197,6 +187,17 @@ declare module '*/menu.gql' {
   import { DocumentNode } from 'graphql';
   const defaultDocument: DocumentNode;
   export const Menu: DocumentNode;
+
+  export default defaultDocument;
+}
+    
+
+declare module '*/page.gql' {
+  import { DocumentNode } from 'graphql';
+  const defaultDocument: DocumentNode;
+  export const Page: DocumentNode;
+export const AllPages: DocumentNode;
+export const PageFragment: DocumentNode;
 
   export default defaultDocument;
 }

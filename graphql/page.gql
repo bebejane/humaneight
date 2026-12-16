@@ -1,10 +1,19 @@
-query HeadOfSale {
-	headOfSale {
-		...HeadOfSaleFragment
+query Page($slug: String) {
+	page(filter: { slug: { eq: $slug } }) {
+		...PageFragment
 	}
 }
 
-fragment HeadOfSaleFragment on HeadOfSaleRecord {
+query AllPages($first: IntType = 100, $skip: IntType = 0) {
+	allPages(first: $first, skip: $skip) {
+		...PageFragment
+	}
+	_allPagesMeta {
+		count
+	}
+}
+
+fragment PageFragment on PageRecord {
 	id
 	title
 	image {
@@ -102,4 +111,5 @@ fragment HeadOfSaleFragment on HeadOfSaleRecord {
 	}
 	metaTitle
 	metaDescription
+	slug
 }

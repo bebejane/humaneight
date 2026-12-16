@@ -22,7 +22,7 @@ export default {
 		feedback: async () => ['/contact'],
 		legal: async ({ slug }) => [`/legal/${slug}`],
 		site: async () => ['/'],
-		headofsale: async () => ['/headofsales'],
+		page: async ({ slug }) => [`/${slug}`],
 		upload: async ({ id }) => getUploadReferenceRoutes(id),
 	},
 	sitemap: async () => {
@@ -40,10 +40,13 @@ export default {
 			return { languages };
 		}
 
-		const { allProducts, allAbouts, allCollections, allLegals } = await apiQuery(SitemapDocument, {
-			all: true,
-			tags: ['product', 'about', 'legal', 'collection', 'shopify_product'],
-		});
+		const { allProducts, allAbouts, allCollections, allLegals, allPages } = await apiQuery(
+			SitemapDocument,
+			{
+				all: true,
+				tags: ['product', 'about', 'legal', 'collection', 'shopify_product', 'page'],
+			},
+		);
 
 		const staticRoutes: MetadataRoute.Sitemap = [
 			{
@@ -112,6 +115,14 @@ export default {
 			priority: 1,
 		}));
 
+		const pagesRoutes = allPages.map(({ slug }) => ({
+			url: `${process.env.NEXT_PUBLIC_SITE_URL}/${slug}`,
+			alternates: generateAlternates(`/${slug}`),
+			lastModified: new Date(),
+			changeFrequency: 'weekly',
+			priority: 1,
+		}));
+
 		return [
 			...staticRoutes,
 			...productRoutes,
@@ -119,6 +130,7 @@ export default {
 			...collectionTagRoutes,
 			...legalRoutes,
 			...aboutRoutes,
+			...pagesRoutes,
 		] as MetadataRoute.Sitemap;
 	},
 	manifest: async () => {
