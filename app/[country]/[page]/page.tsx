@@ -57,7 +57,8 @@ export async function generateMetadata({ params }): Promise<Metadata> {
 	});
 	if (!page) return notFound();
 	return {
-		title: page.title,
+		title: page.metaTitle || page.title,
+		description: page.metaDescription || undefined,
 	};
 }
 
