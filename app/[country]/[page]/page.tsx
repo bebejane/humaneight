@@ -11,6 +11,8 @@ import { TwoColumnBlock, FullscreenBlock } from '@/components/content/blocks';
 import AboutTwoColumnBlock from '@/app/about/[about]/components/AboutTwoColumnBlock';
 import AboutThreeColumnBlock from '@/app/about/[about]/components/AboutThreeColumnBlock';
 import AboutTextBlock from '@/app/about/[about]/components/AboutTextBlock';
+import Content from '@/components/content/Content';
+import RevealText from '@/app/about/[about]/components/RevealText';
 
 type CountryPageParams = {
 	params: any;
@@ -27,6 +29,7 @@ export default async function Page(params: CountryPageParams) {
 
 	return (
 		<>
+			<RevealText key={page.id} />
 			<article className='about'>
 				{page.sections.map((section, i) => (
 					<Block
@@ -36,17 +39,11 @@ export default async function Page(params: CountryPageParams) {
 							AboutTwoColumnBlock,
 							AboutThreeColumnBlock,
 							AboutTextBlock,
-							TwoColumnBlock,
+
 							FullscreenBlock,
 						}}
 					/>
 				))}
-				<div className={s.twoCols}>
-					<div className={s.left}></div>
-					<div className={s.right}>
-						<figure>{page.image && <Image data={page.image.responsiveImage} />}</figure>
-					</div>
-				</div>
 			</article>
 			<DraftMode url={draftUrl} tag={page.id} path={`/${page.slug}`} />
 		</>
