@@ -6,7 +6,7 @@ import React, { useState } from 'react';
 import Content from '@/components/content/Content';
 import { Image } from 'react-datocms';
 import useQueryString from '@/lib/hooks/useQueryString';
-import { parseGid } from '@/shopify/utils';
+import { resolveSelectedVariant } from '@/shopify/utils';
 import ProductGallery from './ProductGallery';
 import useIsDesktop from '@/lib/hooks/useIsDesktop';
 import ProductPresentationSwiper from './ProductPresentationSwiper';
@@ -21,9 +21,7 @@ export default function ProductPresentation({ product, shopifyProduct }: Variant
 	const [galleryId, setGalleryId] = useState<string | null>(null);
 	const isDesktop = useIsDesktop();
 	const variantId = searchParams.get('variant') ?? null;
-	const variant =
-		(shopifyProduct?.variants.edges.find(({ node }) => parseGid(node.id) === variantId)?.node as ProductVariant) ??
-		(shopifyProduct?.variants.edges[0].node as ProductVariant);
+	const variant = resolveSelectedVariant(shopifyProduct, variantId);
 	const color = variant?.selectedOptions.find((opt) => opt.name === 'Color')?.value ?? null;
 	const images = product?.sections
 		.map(({ productMedia }) =>

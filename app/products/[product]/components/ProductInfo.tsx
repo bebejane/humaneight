@@ -7,7 +7,7 @@ import useQueryString from '@/lib/hooks/useQueryString';
 import Link from '@/components//nav/Link';
 import ProductVariantsForm from './ProductVariantsForm';
 import { Image } from 'react-datocms';
-import { parseGid } from '@/shopify/utils';
+import { resolveSelectedVariant } from '@/shopify/utils';
 import Content from '@/components/content/Content';
 import { formatPrice } from '@/lib/utils';
 
@@ -19,9 +19,7 @@ export type Props = {
 export default function ProductInfo({ product, shopifyProduct }: Props) {
 	const { searchParams } = useQueryString();
 	const variantId = searchParams.get('variant') ?? null;
-	const variant =
-		(shopifyProduct?.variants.edges.find(({ node }) => parseGid(node.id) === variantId)?.node as ProductVariant) ??
-		(shopifyProduct?.variants.edges[0].node as ProductVariant);
+	const variant = resolveSelectedVariant(shopifyProduct, variantId);
 	const descriptionRef = useRef<HTMLDivElement>(null);
 	const contentRef = useRef<HTMLDivElement>(null);
 	const color = variant?.selectedOptions.find((opt) => opt.name === 'Color')?.value ?? null;

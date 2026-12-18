@@ -17,7 +17,7 @@ export type Props = {
 export default function MenuMobile({ menu, localization, showMenu }: Props) {
 	const pathname = usePathname();
 	const [menuItemId, setMenuItemId] = useState<MenuItem['id'] | null>(null);
-	console.log(menu);
+
 	return (
 		<nav className={cn(s.menuMobile, showMenu && s.show)}>
 			<ul>

@@ -14,6 +14,7 @@ import { usePathname } from 'next/navigation';
 import { formatPrice } from '@/lib/utils';
 import useCountry from '../../shopify/hooks/useCountry';
 import { useClickAway } from 'react-use';
+import { toGAItemFromCart, trackBeginCheckout, type CartMerchandise } from '@/lib/analytics';
 
 export type CartProps = {
 	localization: LocalizationQuery['localization'];
@@ -62,6 +63,22 @@ export default function Cart({ localization }: CartProps) {
 	function clearErrors() {
 		setError(null);
 		clearCartError();
+	}
+
+	function handleCheckout() {
+		if (!cart) return;
+		const items = cart.lines.edges
+			.map(({ node }) =>
+				toGAItemFromCart(node.merchandise as unknown as CartMerchandise, node.quantity)
+			)
+			.filter((item): item is NonNullable<typeof item> => item !== null);
+		if (!items.length) return;
+
+		trackBeginCheckout(
+			items,
+			cart.cost.totalAmount.currencyCode,
+			Number(cart.cost.totalAmount.amount)
+		);
 	}
 
 	function initCart() {
@@ -221,7 +238,11 @@ export default function Cart({ localization }: CartProps) {
 					</div>
 					<div className={cn(s.extra, 'light')}>{getShippingAndTaxesText()}</div>
 
-					<form action={cart?.checkoutUrl.split('?')[0]} method='GET'>
+					<form
+						action={cart?.checkoutUrl.split('?')[0]}
+						method='GET'
+						onSubmit={handleCheckout}
+					>
 						<input type='hidden' name='key' id='key' value={cart?.checkoutUrl.split('?key=')[1]} />
 						<div className={cn(s.check, 'light')}>
 							<input

@@ -17,13 +17,14 @@ import s from './ProductVariantsForm.module.scss';
 import cn from 'classnames';
 import React, { useEffect, useRef, useState } from 'react';
 import AddToCartButton from '@/components/shopify/AddToCartButton';
-import { parseGid } from '@/shopify/utils';
+import { parseGid, resolveSelectedVariant } from '@/shopify/utils';
 import { useWindowSize } from 'react-use';
 import { useScrollInfo } from 'next-dato-utils/hooks';
 import useQueryString from '@/lib/hooks/useQueryString';
 import useIsDesktop from '@/lib/hooks/useIsDesktop';
 import useProduct from '@/shopify/hooks/useProduct';
 import VariantUnavailableForm from '@/app/products/[product]/components/VariantUnavailableForm';
+import { toGAItem, trackSelectVariant } from '@/lib/analytics';
 
 export type Props = {
 	product: ProductByIdQuery['product'];
@@ -57,10 +58,7 @@ export default function ProductVariantsForm({
 		?.metaType.id;
 
 	const variantId = searchParams.get('variant') ?? null;
-	const defaultVariant = getFirstAvailableVariant(shopifyProduct as ShopifyProductQuery['product']);
-	const variant =
-		(shopifyProduct?.variants.edges.find(({ node }) => parseGid(node.id) === variantId)
-			?.node as ProductVariant) ?? defaultVariant;
+	const variant = resolveSelectedVariant(shopifyProduct, variantId);
 
 	const haveSizes =
 		shopifyProduct?.variants.edges.find(
@@ -85,14 +83,26 @@ export default function ProductVariantsForm({
 			string[]
 		>((acc, val) => (val === null ? acc : acc.includes(val) ? acc : [...acc, val]), []);
 
-	const handleColorChange = (value: Key) => {
-		handleVariantChange(value);
-		setTimeout(() => window.scrollTo({ top: 0 }), 100);
-	};
+	const getVariantById = (value: Key | string): ProductVariant | undefined =>
+		shopifyProduct?.variants.edges.find(({ node }) => parseGid(node.id) === value.toString())
+			?.node as ProductVariant | undefined;
 
 	const handleVariantChange = (value: Key) => {
 		setSearchParam('variant', value.toString());
 	};
+
+	const handleColorChange = (value: Key) => {
+		trackSelectVariant('select_color', product, getVariantById(value));
+		handleVariantChange(value);
+		setTimeout(() => window.scrollTo({ top: 0 }), 100);
+	};
+
+	const handleSizeChange = (value: Key) => {
+		trackSelectVariant('select_size', product, getVariantById(value));
+		handleVariantChange(value);
+	};
+
+	const analyticsItem = toGAItem(product, variant);
 
 	useEffect(() => {
 		setColorSelectWidth(selectButtonRef.current?.offsetWidth ?? 0);
@@ -216,7 +226,7 @@ export default function ProductVariantsForm({
 			{haveSizes && (
 				<div>
 					<RadioGroup
-						onChange={handleVariantChange}
+						onChange={handleSizeChange}
 						className={s.sizes}
 						key={variant.id}
 						aria-label={'Sizes'}
@@ -264,17 +274,12 @@ export default function ProductVariantsForm({
 				merchandiseId={variant?.id}
 				quantity={1}
 				disabled={!(variant?.availableForSale && variant?.quantityAvailable)}
+				item={analyticsItem}
+				currency={variant?.price.currencyCode}
 			/>
 		</form>
 	);
 }
-
-const getFirstAvailableVariant = (product: ShopifyProductQuery['product']): ProductVariant => {
-	return (
-		(product?.variants.edges.find(({ node }) => node.availableForSale && node.quantityAvailable)
-			?.node as ProductVariant) ?? (product?.variants.edges[0]?.node as ProductVariant)
-	);
-};
 
 const optionValue = (options: SelectedOption[], type: 'Color' | 'Size'): string | null => {
 	return options.find((opt) => opt.name === type)?.value ?? null;

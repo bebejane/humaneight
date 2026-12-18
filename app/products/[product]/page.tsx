@@ -23,6 +23,7 @@ import ProductPresentation from './components/ProductPresentation';
 import RelatedProducts from '@/app/products/[product]/components/RelatedProducts';
 import FeedbackForm from '@/components/forms/FeedbackForm';
 import ProductVariantsForm from './components/ProductVariantsForm';
+import ProductViewTracker from './components/ProductViewTracker';
 import { Suspense } from 'react';
 import { isValidCountry } from '@/shopify/utils';
 
@@ -71,6 +72,7 @@ export default async function Product({ params }: CountryProductParams) {
 			/>
 			<section id='product' className={cn(s.product, 'grid')}>
 				<Suspense>
+					<ProductViewTracker product={product} shopifyProduct={shopifyProduct} />
 					<ProductPresentation product={product} shopifyProduct={shopifyProduct} />
 					<ProductInfo product={product} shopifyProduct={shopifyProduct} />
 				</Suspense>

@@ -18,12 +18,12 @@ export interface CartState {
 	updatingId: string | null;
 	error: string | undefined;
 	country: string;
-	update: (id: string | null, fn: () => Promise<Cart>) => void;
+	update: (id: string | null, fn: () => Promise<Cart>) => Promise<Cart | undefined>;
 	clearCart: () => void;
 	createCart: (country: string) => Promise<Cart>;
 	setCart: (cart: Cart) => Promise<Cart>;
 	clearCartError: () => void;
-	addToCart: (lines: CartLineInput, country: string) => void;
+	addToCart: (lines: CartLineInput, country: string) => Promise<Cart | undefined>;
 	removeFromCart: (id: string) => void;
 	updateQuantity: (id: string, quantity: number, country: string) => void;
 	updateBuyerIdentity: (input: CartBuyerIdentityInput) => void;
@@ -72,7 +72,7 @@ const useCart = create<CartState>((set, get) => ({
 		return cart;
 	},
 	addToCart: async (line: CartLineInput, country: string) => {
-		get().update(null, async () => {
+		return get().update(null, async () => {
 			const cart = get().cart as Cart;
 			const { cartLinesAdd } = await shopifyQuery(AddItemToCartDocument, {
 				revalidate: 0,
@@ -148,9 +148,12 @@ const useCart = create<CartState>((set, get) => ({
 	},
 	update: (id, fn) => {
 		set((state) => ({ updating: true, updatingId: id ?? null, error: undefined }));
-		fn()
+		return fn()
 			.then((cart) => get().setCart(cart))
-			.catch((err) => set((state) => ({ error: err.message })))
+			.catch((err) => {
+				set((state) => ({ error: err.message }));
+				return undefined;
+			})
 			.finally(() => set((state) => ({ updating: false, updatingId: null })));
 	},
 	clearCartError: () => {

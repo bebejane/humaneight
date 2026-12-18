@@ -7,6 +7,7 @@ import React, { useEffect } from 'react'
 import { Switch } from 'react-aria-components'
 import FacebookPixel from './FacebookPixel'
 import TiktokPixel from './TiktokPixel'
+import { ANALYTICS_CONSENT_EVENT } from '@/lib/analytics'
 
 export type Scope = {
   id: string
@@ -68,6 +69,11 @@ export default function CookieConsent() {
     updateScopes(consent)
     setShow(false)
 
+  }, [show])
+
+  useEffect(() => {
+    if (show !== false) return
+    window.dispatchEvent(new Event(ANALYTICS_CONSENT_EVENT))
   }, [show])
 
   if (show === false) {
