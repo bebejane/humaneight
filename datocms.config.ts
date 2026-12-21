@@ -4,8 +4,13 @@ import { DatoCmsConfig, getUploadReferenceRoutes } from 'next-dato-utils/config'
 import { MetadataRoute } from 'next';
 import { getLocalization } from '@/shopify/utils';
 import { tags } from '@/lib/constants';
+import localization from './localization.json';
 
 export default {
+	i18n: {
+		locales: localization.availableCountries.map((country) => country.isoCode.toLocaleLowerCase()),
+		defaultLocale: 'se',
+	},
 	routes: {
 		start: async () => ['/'],
 		general: async () => ['/'],
