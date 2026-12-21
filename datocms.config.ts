@@ -8,26 +8,26 @@ import localization from './localization.json';
 
 export default {
 	i18n: {
-		locales: localization.availableCountries.map((country) => country.isoCode.toLocaleLowerCase()),
+		locales: localization.availableCountries.map((country) => country.isoCode.toLowerCase()),
 		defaultLocale: 'se',
 	},
 	routes: {
-		start: async () => ['/'],
-		general: async () => ['/'],
-		faq: async () => ['/faq'],
-		faq_section: async () => ['/faq'],
-		product: async ({ id }) => {
+		start: async (item, locale) => [`/${locale}`],
+		general: async (item, locale) => [`/${locale}`],
+		faq: async (item, locale) => [`/${locale}/faq`],
+		faq_section: async (item, locale) => [`/${locale}/faq`],
+		product: async ({ id }, locale) => {
 			const { product } = await apiQuery(ProductByIdDocument, { variables: { id } });
-			return [`/products/${product?.shopifyProduct.handle}`];
+			return [`/${locale}/products/${product?.shopifyProduct.handle}`];
 		},
-		shopify_product: async () => ['/products'],
-		collection: async () => ['/shop'],
-		about: async () => ['/about'],
-		contact: async () => ['/contact'],
-		feedback: async () => ['/contact'],
+		shopify_product: async (item, locale) => [`/${locale}/products`],
+		collection: async (item, locale) => [`/${locale}/shop`],
+		about: async (item, locale) => [`/${locale}/about`],
+		contact: async (item, locale) => [`/${locale}/contact`],
+		feedback: async (item, locale) => [`/${locale}/contact`],
 		legal: async ({ slug }) => [`/legal/${slug}`],
-		site: async () => ['/'],
-		page: async ({ slug }) => [`/${slug}`],
+		site: async (item, locale) => [`/${locale}`],
+		page: async ({ slug }, locale) => [`/${locale}/${slug}`],
 		upload: async ({ id }) => getUploadReferenceRoutes(id),
 	},
 	sitemap: async () => {
